@@ -20,7 +20,8 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Принятие лицензий Android SDK
+        run: yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses > /dev/null || true
 
       - name: Установка Capacitor
         run: npm install
@@ -31,7 +32,7 @@ jobs:
       - name: Применение иконок
         run: bash apply-icons.sh
 
-       - name: Сборка APK
+      - name: Сборка APK
         run: |
           cd android
           chmod +x gradlew
